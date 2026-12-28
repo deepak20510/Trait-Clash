@@ -1,0 +1,9 @@
+:root { color-scheme: dark; font-family: system-ui, sans-serif; }
+body { margin: 0; background: #16363d; color: #f3ead7; }
+main { max-width: 640px; margin: 0 auto; padding: 16px; }
+button, input { font: inherit; padding: 8px 12px; margin: 4px; border-radius: 6px; border: 1px solid #c9a75a; background: #0f262b; color: inherit; }
+button:not(:disabled) { cursor: pointer; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; }
+.card { width: 220px; padding: 12px; border: 2px solid #c9a75a; border-radius: 12px; background: #0f262b; }
+.card button { display: flex; justify-content: space-between; width: 100%; margin: 6px 0; }
+.card button.picked { background: #c9a75a; color: #16363d; }

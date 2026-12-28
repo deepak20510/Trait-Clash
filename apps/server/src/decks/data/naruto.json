@@ -1,0 +1,14 @@
+{
+  "id": "naruto", "name": "Naruto",
+  "traits": [{"key": "chakra", "label": "Chakra"}, {"key": "ninjutsu", "label": "Ninjutsu"}, {"key": "speed", "label": "Speed"}, {"key": "intelligence", "label": "Intelligence"}],
+  "cards": [
+    {"id": "naruto", "name": "Naruto Uzumaki", "stats": {"chakra": 99, "ninjutsu": 85, "speed": 88, "intelligence": 65}},
+    {"id": "sasuke", "name": "Sasuke Uchiha", "stats": {"chakra": 90, "ninjutsu": 93, "speed": 92, "intelligence": 85}},
+    {"id": "itachi", "name": "Itachi Uchiha", "stats": {"chakra": 75, "ninjutsu": 95, "speed": 90, "intelligence": 96}},
+    {"id": "kakashi", "name": "Kakashi Hatake", "stats": {"chakra": 70, "ninjutsu": 92, "speed": 85, "intelligence": 93}},
+    {"id": "guy", "name": "Might Guy", "stats": {"chakra": 72, "ninjutsu": 30, "speed": 97, "intelligence": 70}},
+    {"id": "shikamaru", "name": "Shikamaru Nara", "stats": {"chakra": 50, "ninjutsu": 68, "speed": 55, "intelligence": 99}},
+    {"id": "sakura", "name": "Sakura Haruno", "stats": {"chakra": 78, "ninjutsu": 76, "speed": 68, "intelligence": 87}},
+    {"id": "gaara", "name": "Gaara", "stats": {"chakra": 91, "ninjutsu": 89, "speed": 66, "intelligence": 80}}
+  ]
+}
