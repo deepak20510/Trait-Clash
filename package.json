@@ -1,0 +1,20 @@
+{
+  "name": "card-duel",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client \"npm run dev -w @duel/server\" \"npm run dev -w @duel/client\"",
+    "test": "npm test -w @duel/server",
+    "typecheck": "npm run typecheck --workspaces",
+    "build": "npm run build -w @duel/client"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "concurrently": "^10.1.0",
+    "typescript": "^7.1.2"
+  }
+}

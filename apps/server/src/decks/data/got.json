@@ -1,0 +1,14 @@
+{
+  "id": "got", "name": "Game of Thrones",
+  "traits": [{"key": "combat", "label": "Combat"}, {"key": "cunning", "label": "Cunning"}, {"key": "influence", "label": "Influence"}, {"key": "wealth", "label": "Wealth"}],
+  "cards": [
+    {"id": "jon", "name": "Jon Snow", "stats": {"combat": 90, "cunning": 55, "influence": 82, "wealth": 30}},
+    {"id": "daenerys", "name": "Daenerys Targaryen", "stats": {"combat": 35, "cunning": 70, "influence": 96, "wealth": 75}},
+    {"id": "tyrion", "name": "Tyrion Lannister", "stats": {"combat": 40, "cunning": 96, "influence": 78, "wealth": 85}},
+    {"id": "cersei", "name": "Cersei Lannister", "stats": {"combat": 15, "cunning": 88, "influence": 90, "wealth": 94}},
+    {"id": "arya", "name": "Arya Stark", "stats": {"combat": 86, "cunning": 80, "influence": 35, "wealth": 20}},
+    {"id": "jaime", "name": "Jaime Lannister", "stats": {"combat": 93, "cunning": 60, "influence": 68, "wealth": 88}},
+    {"id": "littlefinger", "name": "Petyr Baelish", "stats": {"combat": 18, "cunning": 98, "influence": 72, "wealth": 80}},
+    {"id": "hound", "name": "The Hound", "stats": {"combat": 94, "cunning": 45, "influence": 25, "wealth": 15}}
+  ]
+}
