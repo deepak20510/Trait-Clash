@@ -1,9 +1,81 @@
-:root { color-scheme: dark; font-family: system-ui, sans-serif; }
-body { margin: 0; background: #16363d; color: #f3ead7; }
-main { max-width: 640px; margin: 0 auto; padding: 16px; }
-button, input { font: inherit; padding: 8px 12px; margin: 4px; border-radius: 6px; border: 1px solid #c9a75a; background: #0f262b; color: inherit; }
+/* Each theme sets the same variables. A new deck needs one more block. */
+[data-theme="lobby"] {
+  --bg: #1d2430; --text: #eef0f4; --surface: #2a3342; --ink: #eef0f4; --edge: #8c9ab0; --accent: #f0b44c;
+  --display: "Alegreya Sans", system-ui, sans-serif;
+}
+[data-theme="naruto"] { /* ink and scroll */
+  --bg: #d9ceb4; --text: #1c1a17; --surface: #f3ecda; --ink: #1c1a17; --edge: #6b4226; --accent: #b8321f;
+  --display: "Shippori Mincho B1", serif;
+}
+[data-theme="got"] { /* iron and frost */
+  --bg: #0e151c; --text: #dce9f2; --surface: #1c2833; --ink: #dce9f2; --edge: #6f8292; --accent: #8fd3f4;
+  --display: "Grenze", serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Alegreya Sans", system-ui, sans-serif; font-size: 17px; }
+.table { min-height: 100dvh; overflow: hidden; background: var(--bg); color: var(--text); }
+.table[data-theme="naruto"] {
+  background: radial-gradient(ellipse at 15% 20%, #0000 30%, #1c1a170d 31%, #0000 55%),
+    repeating-linear-gradient(92deg, #0000 0 5px, #6b42260a 5px 6px), var(--bg);
+}
+.table[data-theme="got"] {
+  background: radial-gradient(ellipse at 50% -10%, #8fd3f433, #0000 60%), var(--bg);
+}
+main { max-width: 620px; margin: 0 auto; padding: 16px; }
+h1, h2, h3, .code, .pile strong { font-family: var(--display); }
+h1 { font-size: 2.8rem; margin: 24px 0 4px; }
+[role="alert"] { border-left: 4px solid var(--accent); padding: 8px 12px; background: var(--surface); }
+
+button, input {
+  font: inherit; min-height: 42px; padding: 8px 14px; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--edge); border-radius: 4px;
+}
 button:not(:disabled) { cursor: pointer; }
-.row { display: flex; flex-wrap: wrap; gap: 12px; }
-.card { width: 220px; padding: 12px; border: 2px solid #c9a75a; border-radius: 12px; background: #0f262b; }
-.card button { display: flex; justify-content: space-between; width: 100%; margin: 6px 0; }
-.card button.picked { background: #c9a75a; color: #16363d; }
+button:not(:disabled):hover { border-color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.lobby { text-align: center; }
+.decks { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin: 28px 0; }
+.deck { display: flex; flex-direction: column; gap: 8px; padding: 16px; background: var(--surface); color: var(--ink); border: 3px solid var(--edge); border-radius: 6px; }
+.deck h2 { margin: 0 0 4px; font-size: 1.4rem; flex: 1; }
+.deck .primary { background: var(--ink); color: var(--surface); font-weight: 700; }
+.lobby form { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }
+.lobby input { width: 9em; text-align: center; letter-spacing: 0.15em; }
+.waiting { text-align: center; padding-top: 20vh; }
+.code { font-size: 3rem; letter-spacing: 0.2em; margin: 8px 0 24px; }
+
+.board { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.board header { width: 100%; display: flex; justify-content: space-between; align-items: center; }
+.board h2 { min-height: 2.6em; display: grid; place-items: center; margin: 0; text-align: center; font-size: 1.5rem; }
+.board footer { display: flex; gap: 40px; }
+.pile { display: grid; grid-template-columns: auto auto auto; align-items: center; gap: 10px; min-height: 52px; }
+.pile strong { font-size: 1.7rem; }
+.stack { position: relative; width: 44px; height: 46px; }
+.stack i { position: absolute; left: 0; bottom: 0; width: 28px; height: 38px; background: var(--surface); border: 1px solid var(--edge); border-radius: 3px; }
+
+.arena { display: grid; grid-template-columns: repeat(2, minmax(0, 240px)); justify-content: center; gap: clamp(10px, 4vw, 36px); width: 100%; }
+.slot { display: flex; flex-direction: column; gap: 8px; text-align: center; }
+.card { perspective: 900px; height: 390px; color: var(--ink); text-align: left; }
+.flipper { position: relative; height: 100%; transform-style: preserve-3d; }
+.face { position: absolute; inset: 0; backface-visibility: hidden; background: var(--surface); padding: 12px 10px; display: flex; flex-direction: column; gap: 5px; }
+.back { transform: rotateY(180deg); justify-content: center; }
+.face h3 { margin: 0; min-height: 2.4em; font-size: 1.15rem; line-height: 1.2; text-align: center; }
+.art { width: 100%; height: 110px; flex: none; }
+.face button { display: flex; justify-content: space-between; gap: 6px; padding: 6px 8px; font-size: 0.95rem; }
+.face button:disabled { color: var(--ink); }
+.face button.picked { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.card.won { filter: drop-shadow(0 0 10px var(--accent)); }
+.card.lost { filter: grayscale(1) opacity(0.6); }
+.again { font-size: 1.1rem; margin: 120px 0; }
+
+/* Scroll: wooden rollers at top and bottom. */
+[data-theme="naruto"] .face { border-block: 10px solid var(--edge); border-inline: 1px solid var(--edge); border-radius: 8px; }
+[data-theme="naruto"] .back { background: repeating-linear-gradient(0deg, #0000 0 11px, #6b42261f 11px 12px), var(--surface); }
+/* Iron: cut corners and a riveted double frame. */
+[data-theme="got"] .face {
+  border: 4px double var(--edge);
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
+  background: radial-gradient(circle at 12px 50%, var(--edge) 3px, #0000 4px), radial-gradient(circle at calc(100% - 12px) 50%, var(--edge) 3px, #0000 4px),
+    linear-gradient(160deg, #2b3b49, var(--surface) 45%, #141d25);
+}

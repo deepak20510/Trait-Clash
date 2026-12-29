@@ -19,7 +19,9 @@ export interface GameView {
   code: string;
   status: "waiting" | "playing" | "finished";
   seat: Seat;
+  deckId: string;
   deckName: string;
+  vsBot: boolean;
   traits: Trait[];
   round: number;
   turn: Seat;
@@ -38,7 +40,7 @@ type Ack<T> = (reply: Reply<T>) => void;
 
 export interface ClientEvents {
   "deck:list": (ack: Ack<DeckSummary[]>) => void;
-  "room:create": (payload: { deckId: string }, ack: Ack<Session>) => void;
+  "room:create": (payload: { deckId: string; vsBot?: boolean }, ack: Ack<Session>) => void;
   "room:join": (payload: { code: string }, ack: Ack<Session>) => void;
   "room:resume": (payload: Session, ack: Ack<Session>) => void;
   "game:pick": (payload: { trait: string; round: number }, ack: Ack<null>) => void;

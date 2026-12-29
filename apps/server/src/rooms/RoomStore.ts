@@ -3,6 +3,7 @@ import type { GameState } from "../game/engine.ts";
 export interface Room {
   code: string;
   deckId: string;
+  bot?: boolean; // seat 1 is played by the server
   tokens: string[]; // secret per seat, used to reconnect
   game: GameState | null; // null while waiting for player 2
 }

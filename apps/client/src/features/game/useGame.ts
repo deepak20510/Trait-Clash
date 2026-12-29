@@ -47,7 +47,7 @@ export function useGame() {
     view,
     error,
     leave,
-    create: (deckId: string) => socket.emit("room:create", { deckId }, (r) => handle(r, save)),
+    create: (deckId: string, vsBot: boolean) => socket.emit("room:create", { deckId, vsBot }, (r) => handle(r, save)),
     join: (code: string) => socket.emit("room:join", { code }, (r) => handle(r, save)),
     pick: (trait: string) =>
       view && socket.emit("game:pick", { trait, round: view.round }, (r) => handle(r, () => {})),
