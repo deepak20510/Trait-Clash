@@ -1,4 +1,4 @@
-import type { DeckSummary, GameView, Reply, Session } from "@duel/shared";
+import type { DeckSummary, PowerMove, GameView, Reply, Session } from "@duel/shared";
 import { useEffect, useState } from "react";
 import { socket } from "../../lib/socket.ts";
 
@@ -49,7 +49,9 @@ export function useGame() {
     leave,
     create: (deckId: string, vsBot: boolean) => socket.emit("room:create", { deckId, vsBot }, (r) => handle(r, save)),
     join: (code: string) => socket.emit("room:join", { code }, (r) => handle(r, save)),
-    pick: (trait: string) =>
-      view && socket.emit("game:pick", { trait, round: view.round }, (r) => handle(r, () => {})),
+    pick: (trait: string, power?: PowerMove) =>
+      view && socket.emit("game:pick", { trait, round: view.round, power }, (r) => handle(r, () => {})),
+    scout: (trait: string) =>
+      view && socket.emit("game:scout", { trait, round: view.round }, (r) => handle(r, () => {})),
   };
 }

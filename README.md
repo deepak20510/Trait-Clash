@@ -10,6 +10,9 @@ Needs Node.js 22.9 or newer.
 Open http://localhost:5173 and choose **Play vs bot**, or invite a friend with a room code.
 
 ## Features
+- Power Moves, once per game each, on your turn: Double Down, Reverse and Scout
+- A finishing move for each trait when a round wins the match
+- Optional background music per deck, generated in the browser
 - Play against a bot that sees only its own card
 - Card flip, verdict pause and cards flying to the winner (respects reduced motion)
 - A separate look for each deck, with original generated emblems

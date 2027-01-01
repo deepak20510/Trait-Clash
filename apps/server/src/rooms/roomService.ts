@@ -1,13 +1,20 @@
 // Room use cases. Knows the rules and the store, but nothing about sockets.
 import { randomInt, randomUUID } from "node:crypto";
-import type { GameView, Seat, Session } from "@duel/shared";
+import type { GameView, PowerMove, Seat, Session } from "@duel/shared";
 import { getDeck } from "../decks/registry.ts";
-import { createGame, playRound } from "../game/engine.ts";
-import { BOT_SEAT, chooseTrait } from "../game/bot.ts";
+import { createGame, playRound, scout } from "../game/engine.ts";
+import { BOT_SEAT, chooseMove } from "../game/bot.ts";
 import type { Room, RoomStore } from "./RoomStore.ts";
 
 const LETTERS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const newCode = () => Array.from({ length: 6 }, () => LETTERS[randomInt(LETTERS.length)]).join("");
+
+/** Rejects double clicks and retried messages from an earlier round. */
+function current(room: Room, round: number) {
+  if (!room.game) throw new Error("Waiting for an opponent");
+  if (room.game.round !== round) throw new Error("That round is already over");
+  return { game: room.game, deck: getDeck(room.deckId)! };
+}
 
 export function createRoomService(store: RoomStore) {
   return {
@@ -36,12 +43,17 @@ export function createRoomService(store: RoomStore) {
       return seat as Seat;
     },
 
-    async pick(code: string, seat: Seat, trait: string, round: number) {
+    async pick(code: string, seat: Seat, trait: string, round: number, power?: PowerMove) {
       await store.update(code, (room) => {
-        if (!room.game) throw new Error("Waiting for an opponent");
-        // Rejects double clicks and retried messages.
-        if (room.game.round !== round) throw new Error("That round is already over");
-        return { ...room, game: playRound(room.game, getDeck(room.deckId)!, seat, trait) };
+        const { game, deck } = current(room, round);
+        return { ...room, game: playRound(game, deck, seat, trait, power) };
+      });
+    },
+
+    async scout(code: string, seat: Seat, trait: string, round: number) {
+      await store.update(code, (room) => {
+        const { game, deck } = current(room, round);
+        return { ...room, game: scout(game, deck, seat, trait) };
       });
     },
 
@@ -53,7 +65,8 @@ export function createRoomService(store: RoomStore) {
         moved = !!room.bot && !!game && game.winner === null && game.turn === BOT_SEAT && game.round === round;
         if (!moved) return room;
         const deck = getDeck(room.deckId)!;
-        return { ...room, game: playRound(game!, deck, BOT_SEAT, chooseTrait(deck, game!.hands[BOT_SEAT][0]!)) };
+        const move = chooseMove(deck, game!.hands[BOT_SEAT][0]!, game!.powers[BOT_SEAT]);
+        return { ...room, game: playRound(game!, deck, BOT_SEAT, move.trait, move.power) };
       });
       return moved;
     },
@@ -66,6 +79,10 @@ export function viewFor(room: Room, seat: Seat): GameView {
   const deck = getDeck(room.deckId)!;
   const game = room.game;
   const mine = game?.hands[seat] ?? [];
+  const other = seat === 0 ? 1 : 0;
+  // Only the player who scouted receives the rival's value.
+  const peek = game?.scout?.seat === seat ? game.scout.trait : null;
+  const theirs = deck.cards.find((c) => c.id === game?.hands[other][0]);
   return {
     code: room.code,
     status: !game ? "waiting" : game.winner === null ? "playing" : "finished",
@@ -78,8 +95,11 @@ export function viewFor(room: Room, seat: Seat): GameView {
     turn: game?.turn ?? 0,
     yourCard: deck.cards.find((c) => c.id === mine[0]) ?? null,
     yourCount: mine.length,
-    opponentCount: game?.hands[seat === 0 ? 1 : 0].length ?? 0,
+    opponentCount: game?.hands[other].length ?? 0,
     potCount: game?.pot.length ?? 0,
+    yourPowers: game?.powers[seat] ?? [],
+    opponentPowers: game?.powers[other] ?? [],
+    scouted: peek && theirs ? { trait: peek, value: theirs.stats[peek]! } : null,
     lastRound: game?.lastRound ?? null,
     winner: game?.winner ?? null,
   };

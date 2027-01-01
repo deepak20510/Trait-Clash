@@ -25,6 +25,11 @@ test("two players create, join and play; duplicate pick is rejected", async () =
     assert.ok(made.ok);
     assert.ok((await b.emitWithAck("room:join", { code: made.data.code })).ok);
 
+    assert.ok((await a.emitWithAck("game:scout", { trait: "wealth", round: 1 })).ok);
+    await new Promise((r) => setTimeout(r, 100));
+    assert.equal(views[0]!.scouted!.trait, "wealth");
+    assert.equal(views[1]!.scouted, null); // the rival never receives it
+
     const pick = { trait: "combat", round: 1 };
     const [first, second] = await Promise.all([
       a.emitWithAck("game:pick", pick),

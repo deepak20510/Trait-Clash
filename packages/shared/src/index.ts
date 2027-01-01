@@ -3,6 +3,12 @@
 
 export type Seat = 0 | 1;
 
+/** double: stake one extra card. reverse: lowest wins. */
+export type PowerMove = "double" | "reverse";
+export type Power = PowerMove | "scout"; // each usable once per match
+
+export interface Scouted { trait: string; value: number }
+
 export interface Trait { key: string; label: string }
 export interface Card { id: string; name: string; stats: Record<string, number> }
 export interface Deck { id: string; name: string; traits: Trait[]; cards: Card[] }
@@ -12,6 +18,7 @@ export interface RoundResult {
   trait: string;
   cards: [Card, Card]; // indexed by seat
   winner: Seat | null; // null = tie
+  power: PowerMove | null;
 }
 
 /** What ONE player is allowed to see. Never includes the opponent's hidden cards. */
@@ -29,6 +36,9 @@ export interface GameView {
   yourCount: number;
   opponentCount: number;
   potCount: number;
+  yourPowers: Power[]; // still unused
+  opponentPowers: Power[];
+  scouted: Scouted | null; // one trait of the rival's current card
   lastRound: RoundResult | null;
   winner: Seat | "draw" | null;
 }
@@ -43,7 +53,8 @@ export interface ClientEvents {
   "room:create": (payload: { deckId: string; vsBot?: boolean }, ack: Ack<Session>) => void;
   "room:join": (payload: { code: string }, ack: Ack<Session>) => void;
   "room:resume": (payload: Session, ack: Ack<Session>) => void;
-  "game:pick": (payload: { trait: string; round: number }, ack: Ack<null>) => void;
+  "game:pick": (payload: { trait: string; round: number; power?: PowerMove }, ack: Ack<null>) => void;
+  "game:scout": (payload: { trait: string; round: number }, ack: Ack<null>) => void;
 }
 
 export interface ServerEvents {
